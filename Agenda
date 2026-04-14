@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Reserva de Salas</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .slot { border: 1px solid #ccc; padding: 10px; margin: 5px; cursor: pointer; }
+    .ocupado { background-color: #ffb3b3; }
+    .livre { background-color: #b3ffb3; }
+  </style>
+</head>
+<body>
+  <h2>Reserva de Salas</h2><label>Seu nome:</label> <input type="text" id="nome" />
+
+  <h3>Sala 1</h3>
+  <div id="sala1"></div>  <h3>Sala 2</h3>
+  <div id="sala2"></div>  <script>
+    const horarios = ["18:00", "19:00", "20:00", "21:00"];
+
+    function criarSlots(salaId) {
+      const container = document.getElementById(salaId);
+      horarios.forEach(hora => {
+        const div = document.createElement("div");
+        div.className = "slot livre";
+        div.innerText = hora + " - Livre";
+
+        div.onclick = () => {
+          const nome = document.getElementById("nome").value;
+          if (!nome) {
+            alert("Digite seu nome!");
+            return;
+          }
+
+          if (div.classList.contains("ocupado")) {
+            alert("Já reservado!");
+            return;
+          }
+
+          div.classList.remove("livre");
+          div.classList.add("ocupado");
+          div.innerText = hora + " - " + nome;
+        };
+
+        container.appendChild(div);
+      });
+    }
+
+    criarSlots("sala1");
+    criarSlots("sala2");
+  </script></body>
+</html>
